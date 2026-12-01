@@ -12,18 +12,28 @@ import { API_URL } from './index';
  * Env:
  *   DATA_SOURCE=postgres
  *   STA_DOC_POSTGRES_EXPORT_DIR=path/to/export (default: data/raw)
+ *
+ * Default reads stay under `data/raw` so Turbopack can scope file tracing.
+ * An env override is an arbitrary runtime path; ignore tracing there so the
+ * whole repository is not copied into the server output (same reason as
+ * lib/load-dotenv.ts).
  */
 const exportDir = () =>
   process.env.STA_DOC_POSTGRES_EXPORT_DIR ||
   path.join(process.cwd(), 'data', 'raw');
 
 const readJson = <T>(fileName: string, fallback: T): T => {
-  const filePath = path.join(exportDir(), fileName);
-  if (!fs.existsSync(filePath)) {
+  const overrideDir = process.env.STA_DOC_POSTGRES_EXPORT_DIR;
+  const filePath = overrideDir
+    ? path.join(/*turbopackIgnore: true*/ overrideDir, fileName)
+    : path.join(process.cwd(), 'data', 'raw', fileName);
+  if (!fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
     console.warn('Postgres export file missing, using fallback:', filePath);
     return fallback;
   }
-  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T;
+  return JSON.parse(
+    fs.readFileSync(/*turbopackIgnore: true*/ filePath, 'utf8')
+  ) as T;
 };
 
 export const postgresFetcher = (_apiUrl: API_URL = API_URL.host) => {
