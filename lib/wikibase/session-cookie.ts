@@ -13,7 +13,9 @@ export const sessionCookieName = (instance: WikibaseInstance) =>
   `wb_session_${instance}`;
 
 const sessionKey = () => {
-  let secret = process.env.WIKIBASE_SESSION_SECRET;
+  // Dynamic lookup: Next inlines process.env.NAME at build time, and the image
+  // is built without this secret. The container must supply it at runtime.
+  let secret = process.env['WIKIBASE_SESSION_SECRET'];
   if (!secret) {
     if (process.env.NODE_ENV === 'production') {
       throw new Error('WIKIBASE_SESSION_SECRET is not configured');
