@@ -11,6 +11,7 @@ export type ParsedStatement = {
     datatype: string;
     type: string;
     statementId: string;
+    rank?: string;
     qualifiers: Qualifier[];
     isNew?: boolean;
   };

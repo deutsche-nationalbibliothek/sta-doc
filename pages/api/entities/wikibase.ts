@@ -1,10 +1,14 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { fetcher } from '@/bin/data/fetcher';
 import { EntityId } from "@/types/entity-id";
+import {
+    parseWikibaseInstance,
+    wikibaseInstanceUrl,
+} from '@/lib/wikibase/instances';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
     
-    const { id } = req.query;
+    const { id, live } = req.query;
 
     if (typeof id !== "string") { 
         return res
@@ -14,12 +18,18 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         })
     };
 
-    try{
-        const wikibaseData = fetcher();
-        const result = await wikibaseData.entities.single(id as EntityId);
+    const instance = parseWikibaseInstance(live);
+    if (!instance) {
+        return res
+        .status(400)
+        .json({
+            message: "Query param 'live' must be 'prod' or 'live'."
+        })
+    }
 
-        // console.log('entity id:', id);
-        // console.log('wikibase result:', result);
+    try{
+        const wikibaseData = fetcher(wikibaseInstanceUrl(instance));
+        const result = await wikibaseData.entities.single(id as EntityId);
 
         return res.status(200).json(result);
     } catch(e) {

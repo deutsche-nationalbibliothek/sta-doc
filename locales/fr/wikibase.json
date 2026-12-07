@@ -18,6 +18,38 @@
     "applyAll": "Appliquer toutes les modifications",
     "openInWikibase": "Ouvrir dans Wikibase"
     },
+  "update": {
+    "button": "Mise à jour → {{instance}}",
+    "confirmTitle": "Écrire les modifications dans",
+    "confirmOk": "Écrire maintenant dans {{instance}}",
+    "reminder": "Attention : les modifications sont écrites directement dans l'instance Wikibase {{instance}} ({{host}}).",
+    "entity": "Entité",
+    "baseRevision": "Révision de base",
+    "user": "Connecté en tant que",
+    "changedClaims_one": "{{count}} déclaration modifiée (wbsetclaim, l'identifiant est conservé)",
+    "changedClaims_other": "{{count}} déclarations modifiées (wbsetclaim, les identifiants sont conservés)",
+    "rewrite": "{{propertyId}} : ordre modifié – à partir de la position {{position}}, {{count}} déclarations sont supprimées puis recréées dans le nouvel ordre (nouveaux identifiants)",
+    "created_one": "{{count}} déclaration sera créée",
+    "created_other": "{{count}} déclarations seront créées",
+    "removed_one": "{{count}} déclaration sera supprimée",
+    "removed_other": "{{count}} déclarations seront supprimées",
+    "planErrors": "Certaines modifications ne peuvent pas être écrites. Veuillez d'abord les corriger :",
+    "typeToConfirm": "Saisissez « {{word}} » pour confirmer :",
+    "conflict": "Conflit : {{message}}",
+    "success": "{{instance}} mis à jour (révision {{revId}})",
+    "showDiff": "Voir la différence r{{from}} → r{{to}} dans le wiki",
+    "confirmDiscardOnSwitch": "En changeant d'instance, les modifications non écrites seront perdues. Continuer ?"
+  },
+  "login": {
+    "title": "Se connecter au wiki",
+    "description": "Pour écrire, une connexion avec votre compte wiki sur {{host}} est nécessaire. La session est conservée uniquement côté serveur.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "logout": "Se déconnecter",
+    "loggedInAs": "Connecté en tant que {{username}}",
+    "notLoggedIn": "Non connecté"
+  },
   "confirm": {
     "deleteStatement": "Voulez-vous vraiment supprimer cette déclaration ?",
     "deleteQualifier": "Voulez-vous vraiment supprimer ce qualificatif ?"

@@ -29,8 +29,10 @@ export const SortableQualifier = (props: SortableQualifierProps) => {
     ...props.style,
     transform: CSS.Translate.toString(transform),
     transition,
-    // Keep the dragged row above the others
-    ...(isDragging ? { position: 'relative', zIndex: 9999 } : {}),
+    // Keep the dragged row above the others. The empty-table placeholder row has no key and must never count as dragged.
+    ...(isDragging && props['data-row-key']
+      ? { position: 'relative', zIndex: 9999 }
+      : {}),
   };
 
   // Normalizes React.Children to an array regardless whether there is only a single element or multiple children.

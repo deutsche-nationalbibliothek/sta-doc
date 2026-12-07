@@ -28,6 +28,7 @@ import '../styles/fonts.css';
 import '../styles/tables.css';
 import { EntityProvider } from '@/hooks/entity-provider';
 import { AuthProvider } from '@/hooks/use-auth';
+import { TopBarCenterSlotProvider } from '@/components/top-bar-center-slot';
 
 type AppPageComponent = NextComponentType<NextPageContext, unknown, unknown> & {
   isPopupPage?: boolean;
@@ -54,11 +55,13 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
                             <IsLoadingContextProvider>
                               <CodingsPreferencesProvider>
                                 <EntityProvider>
-                                  {Page.isPopupPage ? (
-                                    page
-                                  ) : (
-                                    <Layout>{page}</Layout>
-                                  )}
+                                  <TopBarCenterSlotProvider>
+                                    {Page.isPopupPage ? (
+                                      page
+                                    ) : (
+                                      <Layout>{page}</Layout>
+                                    )}
+                                  </TopBarCenterSlotProvider>
                                 </EntityProvider>
                               </CodingsPreferencesProvider>
                             </IsLoadingContextProvider>

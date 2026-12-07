@@ -1,34 +1,52 @@
 export type WikibaseResponse = {
-  [key: string]: {
-    claims: Record<string, Statement[]>;
-  };
+  [key: string]: WikibaseEntity;
 };
 
-type Statement = {
+export type WikibaseEntity = {
+  id?: string;
+  lastrevid?: number;
+  claims: Record<string, Statement[]>;
+};
+
+export type Statement = {
   mainsnak: Snak;
   type: string;
   id: string;
   rank: string;
   qualifiers?: Record<string, Snak[]>;
+  'qualifiers-order'?: string[];
+  references?: Reference[];
 };
 
-type Snak = {
+export type Snak = {
   snaktype: string;
   property: string;
-  hash: string;
-  datavalue?: {
-    value: string | EntityValue;
-    type: string;
-  };
+  hash?: string;
+  datavalue?: DataValue;
   datatype: string;
 };
 
-type EntityValue = {
-    'entity-type': string;
-    'numeric-id': number;
-    id: string;
-  };
-  
+export type DataValue = {
+  value: string | EntityValue | Record<string, unknown>;
+  type: string;
+};
 
+export type Reference = {
+  hash?: string;
+  snaks: Record<string, Snak[]>;
+  'snaks-order'?: string[];
+};
 
-  
+export type EntityValue = {
+  'entity-type': string;
+  'numeric-id': number;
+  id: string;
+};
+
+/** The two Wikibase instances the test editor may read from and write to. */
+export type WikibaseInstance = 'prod' | 'live';
+
+export const WIKIBASE_INSTANCES: WikibaseInstance[] = ['prod', 'live'];
+
+export const isWikibaseInstance = (value: unknown): value is WikibaseInstance =>
+  value === 'prod' || value === 'live';

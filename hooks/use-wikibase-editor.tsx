@@ -13,6 +13,7 @@ import type {
   QualifierChange,
   IdLookup,
 } from '@/types/parsed/wikibase';
+import type { LoadedWikibaseEntity } from '@/lib/wikibase/build-edit-plan';
 
 // Contains all state and handlers of the Wikibase editor. Called once in "WikibaseEditorProvider". Components read it via "useWikibaseEditorContext".
 
@@ -22,6 +23,9 @@ export default function useWikibaseEditor() {
 
   const [dataSource, setDataSource] = useState<ParsedStatementGroup[]>([]);
   const [idLookup, setIdLookup] = useState<IdLookup | null>(null);
+  // Raw entity as loaded from Wikibase; baseline for building the update plan.
+  const [loadedEntity, setLoadedEntity] =
+    useState<LoadedWikibaseEntity | null>(null);
 
   // Statament states
   const [editingValueWithStatementId, setEditingValueWithStatementId] =
@@ -746,6 +750,8 @@ export default function useWikibaseEditor() {
     setDataSource,
     idLookup,
     setIdLookup,
+    loadedEntity,
+    setLoadedEntity,
     resetChanges,
     collectTrackedChanges,
 
