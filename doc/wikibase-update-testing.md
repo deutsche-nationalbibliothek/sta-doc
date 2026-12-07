@@ -17,7 +17,7 @@ The Wikibase editor page loads one entity from exactly one Wikibase instance and
    - **qualifier reorder without any other change** → treated like a statement reorder: the tail is rewritten starting at that claim. Wikibase compares statements without regard to qualifier order, so a `wbsetclaim` that only changes the order is accepted as "no change" and nothing is stored (see scenario D);
    - deleted / new statements → part of the same `wbeditentity` call.
 2. `POST /doc/api/wikibase/{prod|live}/update` re-reads the entity and refuses with **409** if `lastrevid` differs from the loaded revision. Every write carries `baserevid` (chained) and `assert=user`.
-3. Authentication: the user logs in from the page (MediaWiki `clientlogin` via `/doc/api/wikibase/{instance}/login`). The wiki session cookies are stored AES-GCM encrypted in the httpOnly cookie `wb_session_{instance}` (path `/doc`). Production needs `WIKIBASE_SESSION_SECRET`.
+3. Authentication: the user logs in from the page (MediaWiki `clientlogin` via `/doc/api/wikibase/{instance}/login`). The wiki session cookies are stored AES-GCM encrypted in the httpOnly cookie `wb_session_{instance}` (path `/doc`). Production (`npm run start` and `docker-compose.prod.yml`) requires `WIKIBASE_SESSION_SECRET` in `.env`; setup is in the README section "Wikibase editor session secret". `npm run dev` falls back to a built-in key when the variable is unset.
 4. The Update button appears in the middle of the top bar as soon as the plan contains operations. Its dialog names instance + host, entity, base revision, user and the planned operations; LIVE additionally requires typing `LIVE`.
 
 ## Automated tests

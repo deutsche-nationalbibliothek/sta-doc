@@ -68,6 +68,20 @@ Start testing the productive version with
 
 Server-side Wikibase HTTP uses plain `http://<public-wiki-host>` (see `lib/env.ts` `mediawikiTransportUrl`) so SPARQL PREFIXes stay on `https://` IRIs while TLS or internal `mediawiki.svc` paths are avoided. Optional `MEDIAWIKI_FETCH_URL` overrides that only for reachable bases (e.g. `http://127.0.0.1:8080` on a dev machine); `http://mediawiki.svc` is ignored because it does not serve the public SPARQL proxy. In production Docker, keep `NEXT_PUBLIC_URL` as the public wiki URL and use `IP_ADDRESS` / `extra_hosts` from `bin/docker-compose.sh` so `http://edit.sta.dnb.de` resolves inside the container.
 
+#### Wikibase editor session secret
+
+Login on `/doc/wikibase-editor` stores the MediaWiki session in the httpOnly cookie `wb_session_{prod|live}`, encrypted with AES-GCM. The key is `WIKIBASE_SESSION_SECRET`.
+
+`npm run dev` uses a built-in fallback when the variable is unset. `npm run start` and the production container do not: login answers `WIKIBASE_SESSION_SECRET is not configured`.
+
+Set it in the server `.env` (gitignored; see `.env.example`):
+
+```bash
+openssl rand -base64 32
+```
+
+`docker-compose.prod.yml` passes that value into the `nextjs` service and refuses to start when it is empty. The app reads it at container start (`lib/wikibase/session-cookie.ts`), so a new value needs a recreate of the `nextjs` container, not a change to the image build. Changing the secret invalidates existing editor sessions; users log in again. Do not commit the value.
+
 ## Documentation
 
 - [React](https://react.dev/reference/react)
