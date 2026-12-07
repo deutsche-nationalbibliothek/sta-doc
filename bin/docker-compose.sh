@@ -32,6 +32,7 @@ fi
 if [[ -z "${API_URL_PROD_HOST:-}" ]]; then
   API_URL_PROD_HOST="$(host_from_url "${API_URL_PROD:-https://edit.sta.dnb.de}")"
 fi
+# extra_hosts lets the container reach the wiki over http://<public-host> (see lib/env mediawikiTransportUrl).
 # Optional EXTRA_HOST_IP when Docker cannot reach MediaWiki via IP_ADDRESS
 # (public/SCP IP vs internal docker-network IP).
 if [[ -n "${EXTRA_HOST_IP:-}" ]]; then

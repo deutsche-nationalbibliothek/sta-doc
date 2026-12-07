@@ -1,4 +1,4 @@
-import { read, existsSync } from 'fs';
+import '../../lib/load-dotenv';
 import fs from "fs/promises";
 import path from "path";
 import { EntityId } from '../../types/entity-id';
@@ -9,7 +9,30 @@ import {
   // EntityEntry,
 } from '../../types/parsed/entity';
 import { EntitiesRaw } from '../../types/raw/entity';
+import {
+  canonicalWikiBase,
+  isLocalMediawikiFetch,
+  mediawikiFetchDiffersFromCanonical,
+  resolveMediawikiFetchUrl,
+} from '../../lib/env';
 import { API_URL, fetcher } from './fetcher';
+
+const logMediawikiFetchTarget = (canonicalBase: string) => {
+  const canonical = canonicalWikiBase(canonicalBase);
+  if (
+    isLocalMediawikiFetch(canonicalBase) ||
+    mediawikiFetchDiffersFromCanonical(canonicalBase)
+  ) {
+    console.log(
+      'Fetch from database (canonical):',
+      canonical,
+      'via:',
+      resolveMediawikiFetchUrl(canonicalBase)
+    );
+  } else {
+    console.log('Fetch from database:', canonical);
+  }
+};
 import {
   breadcrumbsParser,
   codingsParser,
@@ -30,40 +53,63 @@ import {
   writer,
 } from './write';
 
-export const DEV = false;
-
 const ensureDataDirectories = async () => {
-  console.log("Check wether directory /data and related subdirectories /data/raw and /data/parsed already exist within root directory");
-  
-  const projectRoot = process.cwd();
+  console.log(
+    'Check wether directory /data and related subdirectories /data/raw and /data/parsed already exist within root directory'
+  );
 
-  const directories = ["data", "data/raw", "data/parsed"]
-  .map(dir => path.join(projectRoot, dir))
-
-  for (const dir of directories) {try {
-    await fs.mkdir(dir, {recursive: true});
-    console.log(`Directory ${dir} already exists or was created.`)
-  } catch(e) {console.error(`Could not create ${dir}`, e); throw e}}
-}
+  // Keep each path expression as path.join(process.cwd(), 'data', ...).
+  // Do not pass the directory through a variable or helper: Turbopack then
+  // treats the filesystem access as the whole project root.
+  try {
+    await fs.mkdir(path.join(process.cwd(), 'data'), { recursive: true });
+    console.log(
+      `Directory ${path.join(process.cwd(), 'data')} already exists or was created.`
+    );
+  } catch (e) {
+    console.error("Could not create data", e);
+    throw e;
+  }
+  try {
+    await fs.mkdir(path.join(process.cwd(), 'data', 'raw'), { recursive: true });
+    console.log(
+      `Directory ${path.join(process.cwd(), 'data', 'raw')} already exists or was created.`
+    );
+  } catch (e) {
+    console.error("Could not create data/raw", e);
+    throw e;
+  }
+  try {
+    await fs.mkdir(path.join(process.cwd(), 'data', 'parsed'), {
+      recursive: true,
+    });
+    console.log(
+      `Directory ${path.join(process.cwd(), 'data', 'parsed')} already exists or was created.`
+    );
+  } catch (e) {
+    console.error("Could not create data/parsed", e);
+    throw e;
+  }
+};
 
 // eslint-disable-next-line @typescript-eslint/no-floating-promises
 (async () => {
   const fetchRawAndWrite = async () => {
-    console.log('Fetch raw data from database: ', API_URL.host);
+    logMediawikiFetchTarget(API_URL.host);
     const data = await fetcher(API_URL.host).fetchAll();
     console.log('Going to write complete data.');
     writer.raw(data).writeAll();
   };
 
   const fetchRawFieldsAndWrite = async () => {
-    console.log('Fetch raw fields from database: ', API_URL.host);
+    logMediawikiFetchTarget(API_URL.host);
     const data = await fetcher(API_URL.host).fields();
     console.log('Going to write fields.');
     writer.rawFields(data);
   };
 
   const fetchSingleEntityAndWrite = async (entityId: EntityId) => {
-    console.log('Fetch raw single entity data from database: ', API_URL.host);
+    logMediawikiFetchTarget(API_URL.host);
     console.log('Fetch raw data of entity',entityId);
     const entity = await fetcher(API_URL.host).entities.single(entityId);
     if (entity) {

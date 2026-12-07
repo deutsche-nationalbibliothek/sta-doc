@@ -1,6 +1,11 @@
+import namespaceConfig from '@/config/namespace';
 import { useNamespace } from '@/hooks/use-namespace';
 import { Link } from '@/lib/next-link';
 import { useRouter } from '@/lib/next-use-router';
+import {
+  isPrimaryNamepsace,
+  namespaceFromAppPath,
+} from '@/types/namespace';
 import { Layout as AntdLayout, Menu, theme, ConfigProvider } from 'antd';
 import { compact } from 'lodash';
 import { SearchDrawer } from './search/drawer';
@@ -8,8 +13,10 @@ import { HomeOutlined, SearchOutlined } from '@ant-design/icons';
 import { CSSObject } from '@emotion/react';
 import { useMemo, useState } from 'react';
 import useIsSmallScreen from '@/hooks/use-is-small-screen';
-import LocaleSwitcher from './locale-switcher';
 import useTranslation from 'next-translate/useTranslation';
+import { AuthStatus } from './auth-status';
+import LocaleSwitcher from './locale-switcher';
+const topBarEditorClusterGap = (compact: boolean) => (compact ? 18 : 28);
 
 export const TopBar: React.FC = () => {
   const { t } = useTranslation('top-bar');
@@ -24,6 +31,15 @@ export const TopBar: React.FC = () => {
 
   const isSmallScreen = useIsSmallScreen();
 
+  const effectiveNamespace = namespace ?? namespaceFromAppPath(router.asPath);
+  const menuPrimaryColor = useMemo(() => {
+    const colorKey =
+      effectiveNamespace && isPrimaryNamepsace(effectiveNamespace)
+        ? effectiveNamespace
+        : 'unspecific';
+    return namespaceConfig.colors[colorKey].primary;
+  }, [effectiveNamespace]);
+
   const menuColorStyles: CSSObject = useMemo(
     () => ({
       background: 'var(--top-bar-color) !important',
@@ -31,13 +47,13 @@ export const TopBar: React.FC = () => {
         color: `${token.colorText} !important`,
       },
       '& li.ant-menu-item-selected': {
-        backgroundColor: `${token.colorPrimary} !important`,
+        backgroundColor: `${menuPrimaryColor} !important`,
         '& .ant-menu-title-content': {
           color: `${token.colorText} !important`,
         },
       },
       '& li.ant-menu-submenu-selected': {
-        backgroundColor: `${token.colorPrimary} !important`,
+        backgroundColor: `${menuPrimaryColor} !important`,
         '& .ant-menu-title-content': {
           color: `${token.colorText} !important`,
         },
@@ -46,12 +62,13 @@ export const TopBar: React.FC = () => {
         paddingInline: isSmallScreen ? 10 : undefined,
       },
     }),
-    [token.colorPrimary, token.colorText, isSmallScreen],
+    [menuPrimaryColor, token.colorText, isSmallScreen],
   );
 
   return (
     <ConfigProvider
       theme={{
+        inherit: true,
         token: {
           fontSize: isSmallScreen ? 12 : 14,
         },
@@ -59,6 +76,8 @@ export const TopBar: React.FC = () => {
     >
       <AntdLayout.Header
         css={{
+          display: 'flex',
+          alignItems: 'center',
           lineHeight: isSmallScreen
             ? 'var(--topbar-mobile-height)'
             : 'var(--topbar-height)',
@@ -66,15 +85,20 @@ export const TopBar: React.FC = () => {
             ? 'var(--topbar-mobile-height) !important'
             : 'var(--topbar-height) !important',
           background: 'var(--top-bar-color)',
+          borderBottom: '1px solid rgba(5, 5, 5, 0.06)',
         }}
       >
         <Menu
           css={{
             ...menuColorStyles,
+            flex: '1 1 auto',
+            minWidth: 0,
+            position: 'relative',
+            borderBottom: 'none',
           }}
           mode="horizontal"
           selectedKeys={compact([
-            namespace,
+            effectiveNamespace,
             pathMatch && pathMatch[0],
             namespaceDomain,
           ])}
@@ -149,43 +173,48 @@ export const TopBar: React.FC = () => {
                 },
               ],
             },
-            {
-              label: (
-                <span className="ant-menu-item">
-                  {router.pathname !== '/search' && (
-                    <SearchOutlined
-                      css={{ fontSize: isSmallScreen ? 16 : 20 }}
-                    />
-                  )}
-                  <SearchDrawer
-                    setIsSearchOpen={setIsSearchOpen}
-                    isSearchOpen={isSearchOpen}
-                  />
-                </span>
-              ),
-              key: 'search',
-              style: {
-                position: 'absolute',
-                right: isSmallScreen ? 100 : 100,
-              },
-              onClick: () => !isSearchOpen && setIsSearchOpen(true),
-            },
-            {
-              label: (
-                <span className="ant-menu-item">
-                  <LocaleSwitcher />
-                </span>
-              ),
-              key: 'switch-language',
-              style: {
-                position: 'absolute',
-                right: isSmallScreen ? 0 : 0,
-              },
-            },
           ]}
         />
+        <div
+          css={{
+            display: 'flex',
+            alignItems: 'center',
+            flex: 'none',
+            gap: topBarEditorClusterGap(isSmallScreen),
+            marginLeft: 8,
+            paddingRight: 8,
+            lineHeight: 1.2,
+          }}
+        >
+          <AuthStatus compact={isSmallScreen} />
+          <button
+            type="button"
+            aria-label="Suche"
+            title="Suche"
+            onClick={() => !isSearchOpen && setIsSearchOpen(true)}
+            css={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: 0,
+              padding: 4,
+              border: 'none',
+              background: 'transparent',
+              color: token.colorText,
+              cursor: 'pointer',
+              fontSize: isSmallScreen ? 12 : 14,
+              lineHeight: 1,
+            }}
+          >
+            {router.pathname !== '/search' && <SearchOutlined />}
+          </button>
+          <LocaleSwitcher />
+        </div>
       </AntdLayout.Header>
-
+      <SearchDrawer
+        setIsSearchOpen={setIsSearchOpen}
+        isSearchOpen={isSearchOpen}
+      />
     </ConfigProvider>
   );
 };

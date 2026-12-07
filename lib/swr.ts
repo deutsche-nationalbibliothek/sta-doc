@@ -1,4 +1,5 @@
 import { useFetchingQueryParams } from '@/hooks/fetch-query-params-provider';
+import { normalizeEntityLocale } from '@/utils/locale-utils';
 import { useMemo } from 'react';
 import useSWRLib from 'swr';
 
@@ -22,8 +23,11 @@ export const useSWR = <T>(
     if (query.live && !ignoreFetchingQueryParamString) {
       searchParams.append('live', query.live);
     }
-    if (apiEntityCall && locale) {
-      searchParams.append('locale', locale);
+    if (query.stage && !ignoreFetchingQueryParamString) {
+      searchParams.append('stage', query.stage);
+    }
+    if (apiEntityCall) {
+      searchParams.append('locale', normalizeEntityLocale(locale));
     }
     const search = searchParams.toString();
 
@@ -52,6 +56,7 @@ export const useSWR = <T>(
   );
   return {
     ...swr,
-    loading: !swr.error && !swr.data,
+    // No key → no request in flight (e.g. gated staged reads).
+    loading: Boolean(fullUrl) && !swr.error && !swr.data,
   };
 };
