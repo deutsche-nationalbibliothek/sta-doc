@@ -99,7 +99,7 @@ export const createMwClient = (
     }
     const headers: Record<string, string> = {
       Accept: 'application/json',
-      'User-Agent': 'sta-doc wikibase-test editor',
+      'User-Agent': 'sta-doc wikibase-editor',
     };
     const cookieHeader = Object.entries(jar)
       .map(([name, value]) => `${name}=${value}`)

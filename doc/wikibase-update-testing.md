@@ -1,6 +1,6 @@
-# Wikibase update from `/doc/wikibase-test` – test protocol
+# Wikibase update from `/doc/wikibase-editor` – test protocol
 
-The wikibase-test page loads one entity from exactly one Wikibase instance and can write the edits back:
+The Wikibase editor page loads one entity from exactly one Wikibase instance and can write the edits back:
 
 | `?live=` | Instance | Host |
 |----------|----------|------|
@@ -39,7 +39,7 @@ Fixture: `__tests__/fixtures/wikibase/Q11192.json` (PROD r196637, first 6 of 144
 
 ## Live test protocol (Q11192 on PROD)
 
-Preparation: `npm run dev`, open `http://localhost:3000/doc/wikibase-test?live=prod&entity=Q11192`, log in via "Anmelden" next to the instance tag (or via the Update button). For every scenario note base revision, resulting revision and the diff link from the success notification, and verify with
+Preparation: `npm run dev`, open `http://localhost:3000/doc/wikibase-editor?live=prod&entity=Q11192`, log in via "Anmelden" next to the instance tag (or via the Update button). For every scenario note base revision, resulting revision and the diff link from the success notification, and verify with
 
 ```
 curl -s "https://edit.sta.dnb.de/w/api.php?action=wbgetentities&ids=Q11192&format=json"
