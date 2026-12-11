@@ -69,5 +69,55 @@
         "restoreDeleted": "Gelöschten Eintrag wiederherstellen",
         "addStatement": "Statement hinzufügen",
         "addQualifier": "Qualifier hinzufügen"
-    }  
+    },
+    "searchReplace": {
+      "title": "Wikibase – Suchen und Ersetzen",
+      "intro": "Sucht per SPARQL einen Textbaustein in allen Hauptwerten vom Datentyp String (Items und Properties). Jede Änderung lässt sich vorab vergleichen, bevor die ausgewählten Statements gesammelt nach Wikibase geschrieben werden (wbsetclaim, Statement-IDs bleiben erhalten).",
+      "search": "Suchen",
+      "searchPlaceholder": "Textbaustein (Groß-/Kleinschreibung beachten)",
+      "replacement": "Ersetzen durch",
+      "replacementPlaceholder": "leer = Suchtext entfernen",
+      "entityFilter": "Auf Entities beschränken (optional)",
+      "entityFilterPlaceholder": "z. B. Q11192 – leer = alle Entities",
+      "run": "Suchen",
+      "searching": "Sucht ...",
+      "tableHeading": "Vorschau vorher / nachher",
+      "noSearch": "Noch keine Suche ausgeführt.",
+      "noResults": "Kein String-Wert enthält „{{search}}“.",
+      "minLength": "Der Suchtext muss mindestens {{count}} Zeichen lang sein.",
+      "failed": "Die Suche ist fehlgeschlagen: {{message}}",
+      "summary": "{{statements}} Statements in {{entities}} Entities",
+      "selected": "{{statements}} ausgewählt in {{entities}} Entities",
+      "errorsCount_one": "{{count}} Wert wäre leer",
+      "errorsCount_other": "{{count}} Werte wären leer",
+      "unchangedCount_one": "{{count}} unverändert",
+      "unchangedCount_other": "{{count}} unverändert",
+      "deselectedCount_one": "{{count}} abgewählt",
+      "deselectedCount_other": "{{count}} abgewählt",
+      "staleCount_one": "{{count}} SPARQL-Treffer ist im Wiki bereits geändert und wurde ausgelassen.",
+      "staleCount_other": "{{count}} SPARQL-Treffer sind im Wiki bereits geändert und wurden ausgelassen.",
+      "truncated": "Zu viele Treffer: Nur die ersten {{count}} Statements werden angezeigt. Bitte Suche oder Entity-Filter eingrenzen.",
+      "cutOut": "ausschneiden (leer)",
+      "unchanged": "unverändert",
+      "rowError": {
+        "empty": "Wert wäre leer – Wikibase akzeptiert das nicht"
+      },
+      "columns": {
+        "entity": "Entity",
+        "property": "Eigenschaft",
+        "statement": "Statement",
+        "before": "Vorher",
+        "after": "Nachher"
+      },
+      "bulk": {
+        "statements": "Änderungen",
+        "claims_one": "{{count}} Statement",
+        "claims_other": "{{count}} Statements",
+        "finished": "{{instance}}: {{succeeded}} von {{total}} Entities aktualisiert",
+        "failedCount_one": "{{count}} Entity konnte nicht geschrieben werden.",
+        "failedCount_other": "{{count}} Entities konnten nicht geschrieben werden.",
+        "skipped": "nicht geschrieben",
+        "close": "Schließen"
+      }
+    }
 }

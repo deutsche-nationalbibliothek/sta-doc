@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { keyframes } from '@emotion/react';
 import { Alert, App, Badge, Button, Descriptions, Input, Modal } from 'antd';
 import { CloudUploadOutlined, WarningOutlined } from '@ant-design/icons';
 import useTranslation from 'next-translate/useTranslation';
 
 import { InstanceTag, INSTANCE_COLORS } from './instance-tag';
 import { WikibaseLoginModal } from './wikibase-login-modal';
+import { updateButtonCss } from './update-button-style';
 import { summarizeEditPlan, type EditPlan } from '@/lib/wikibase/build-edit-plan';
 import {
   updateWikibaseEntity,
@@ -17,12 +17,6 @@ import {
 } from '@/lib/wikibase/instances';
 import type { WikibaseSessionState } from '@/hooks/use-wikibase-session';
 import type { WikibaseInstance } from '@/types/raw/wikibase';
-
-const pulse = keyframes`
-  0% { box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.45); }
-  70% { box-shadow: 0 0 0 10px rgba(22, 119, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(22, 119, 255, 0); }
-`;
 
 /** Typing this word is required before writing to the public live instance. */
 export const LIVE_CONFIRM_WORD = 'LIVE';
@@ -118,14 +112,7 @@ export const WikibaseUpdateButton = ({ plan, session, onUpdated }: Props) => {
           icon={hasErrors ? <WarningOutlined /> : <CloudUploadOutlined />}
           onClick={() => void onClick()}
           aria-label={t('update.button', { instance: instance.toUpperCase() })}
-          css={{
-            fontWeight: 600,
-            border: 'none',
-            background: hasErrors
-              ? 'linear-gradient(135deg, #faad14, #d4380d) !important'
-              : 'linear-gradient(135deg, #1677ff, #722ed1) !important',
-            animation: `${pulse} 2s infinite`,
-          }}
+          css={updateButtonCss(hasErrors)}
         >
           {t('update.button', { instance: instance.toUpperCase() })}
         </Button>

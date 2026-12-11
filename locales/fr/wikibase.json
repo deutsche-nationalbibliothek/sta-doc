@@ -69,5 +69,55 @@
     "restoreDeleted": "Restaurer l'entrée supprimée",
     "addStatement": "Ajouter une déclaration",
     "addQualifier": "Ajoutez un qualificatif"
+    },
+  "searchReplace": {
+    "title": "Wikibase – Rechercher et remplacer",
+    "intro": "Recherche un fragment de texte dans toutes les valeurs principales de type chaîne (éléments et propriétés) via SPARQL. Compare chaque modification avant d’écrire en une seule fois les déclarations sélectionnées dans Wikibase (wbsetclaim, les identifiants des déclarations sont conservés).",
+    "search": "Rechercher",
+    "searchPlaceholder": "Fragment de texte (sensible à la casse)",
+    "replacement": "Remplacer par",
+    "replacementPlaceholder": "vide = supprimer le texte recherché",
+    "entityFilter": "Limiter aux entités (facultatif)",
+    "entityFilterPlaceholder": "p. ex. Q11192 – vide = toutes les entités",
+    "run": "Rechercher",
+    "searching": "Recherche en cours ...",
+    "tableHeading": "Aperçu avant / après",
+    "noSearch": "Aucune recherche effectuée.",
+    "noResults": "Aucune valeur de chaîne ne contient « {{search}} ».",
+    "minLength": "Le texte recherché doit comporter au moins {{count}} caractères.",
+    "failed": "La recherche a échoué : {{message}}",
+    "summary": "{{statements}} déclarations dans {{entities}} entités",
+    "selected": "{{statements}} sélectionnées dans {{entities}} entités",
+    "errorsCount_one": "{{count}} valeur deviendrait vide",
+    "errorsCount_other": "{{count}} valeurs deviendraient vides",
+    "unchangedCount_one": "{{count}} inchangée",
+    "unchangedCount_other": "{{count}} inchangées",
+    "deselectedCount_one": "{{count}} désélectionnée",
+    "deselectedCount_other": "{{count}} désélectionnées",
+    "staleCount_one": "{{count}} résultat SPARQL a déjà été modifié dans le wiki et a été ignoré.",
+    "staleCount_other": "{{count}} résultats SPARQL ont déjà été modifiés dans le wiki et ont été ignorés.",
+    "truncated": "Trop de résultats : seules les {{count}} premières déclarations sont affichées. Affine la recherche ou le filtre d’entités.",
+    "cutOut": "supprimer (vide)",
+    "unchanged": "inchangé",
+    "rowError": {
+      "empty": "La valeur serait vide – Wikibase ne l’accepte pas"
+    },
+    "columns": {
+      "entity": "Entité",
+      "property": "Propriété",
+      "statement": "Déclaration",
+      "before": "Avant",
+      "after": "Après"
+    },
+    "bulk": {
+      "statements": "Modifications",
+      "claims_one": "{{count}} déclaration",
+      "claims_other": "{{count}} déclarations",
+      "finished": "{{instance}} : {{succeeded}} sur {{total}} entités mises à jour",
+      "failedCount_one": "{{count}} entité n’a pas pu être écrite.",
+      "failedCount_other": "{{count}} entités n’ont pas pu être écrites.",
+      "skipped": "non écrit",
+      "close": "Fermer"
     }
+  }
 }

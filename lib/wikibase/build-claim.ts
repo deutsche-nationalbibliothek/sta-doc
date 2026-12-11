@@ -12,13 +12,13 @@ export type ClaimJson = Omit<Statement, 'id'> & { id?: string };
 
 const PROPERTY_ID = /^P\d+$/;
 
-const stripSnakHash = (snak: Snak): Snak => {
+export const stripSnakHash = (snak: Snak): Snak => {
   const copy = { ...snak };
   delete copy.hash;
   return copy;
 };
 
-const stripReferenceHashes = (reference: Reference): Reference => ({
+export const stripReferenceHashes = (reference: Reference): Reference => ({
   ...(reference['snaks-order'] ? { 'snaks-order': reference['snaks-order'] } : {}),
   snaks: Object.fromEntries(
     Object.entries(reference.snaks).map(([propertyId, snaks]) => [

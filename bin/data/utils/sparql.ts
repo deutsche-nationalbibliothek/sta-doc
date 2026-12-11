@@ -1,4 +1,4 @@
-import { API_URL } from '../fetcher';
+type API_URL = string;
 
 // ---ENTRIES--- all wikibase entities, which are nessecary to render DOKU pages
 /**
@@ -414,6 +414,41 @@ SELECT DISTINCT ?eId ?elementLabel_fr ?staNotationLabel WHERE {
 ORDER BY ASC(?staNotationLabel)
 `;
 
+
+/** Escapes a value for a double-quoted SPARQL string literal. */
+export const escapeSparqlString = (value: string) =>
+  value
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, '\\n')
+    .replace(/\r/g, '\\r')
+    .replace(/\t/g, '\\t');
+
+/**
+ * Main values of string properties (items and properties) containing `search`
+ * (case-sensitive substring). `entityIds` optionally limits the search to those entities.
+ */
+export const STRING_STATEMENT_SEARCH = (
+  apiUrl: API_URL,
+  search: string,
+  entityIds: string[] = [],
+  limit = 5000
+) => `
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX item: <${apiUrl}/entity/>
+SELECT ?eId ?propertyId ?statement ?value WHERE {
+  ${entityIds.length ? `VALUES ?entity { ${entityIds.map((id) => `item:${id}`).join(' ')} }` : ''}
+  ?property wikibase:propertyType wikibase:String ;
+            wikibase:claim ?p ;
+            wikibase:statementProperty ?ps .
+  ?entity ?p ?statement .
+  ?statement ?ps ?value .
+  FILTER(CONTAINS(STR(?value), "${escapeSparqlString(search)}"))
+  BIND(STRAFTER(STR(?entity), '/entity/') AS ?eId)
+  BIND(STRAFTER(STR(?property), '/entity/') AS ?propertyId)
+}
+LIMIT ${limit}
+`;
 
 export const RDA_ELEMENT_STATUSES = (apiUrl: API_URL) => `
 PREFIX wikibase: <http://wikiba.se/ontology#>

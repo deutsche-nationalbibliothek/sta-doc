@@ -3,8 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { group, loadQ11192, move } from '../fixtures/wikibase/q11192';
-import { buildEditPlan } from '@/lib/wikibase/build-edit-plan';
+import { group, loadQ11192, move } from '../fixtures/wikibase/q11192';import { buildEditPlan } from '@/lib/wikibase/build-edit-plan';
 import { decryptSession, encryptSession } from '@/lib/wikibase/session-cookie';
 
 const mockFetcher = jest.fn((_apiUrl?: string) => ({
@@ -23,6 +22,7 @@ const readHandler = require('@/pages/api/entities/wikibase').default as (
 import updateHandler from '@/pages/api/wikibase/[instance]/update';
 import meHandler from '@/pages/api/wikibase/[instance]/me';
 import loginHandler from '@/pages/api/wikibase/[instance]/login';
+import searchHandler from '@/pages/api/wikibase/[instance]/search-strings';
 
 type MockResponse = NextApiResponse & {
   statusCode: number;
@@ -182,6 +182,106 @@ describe('POST /api/wikibase/[instance]/update', () => {
     expect(String(spy.mock.calls[0][0])).toMatch(/^https:\/\/edit\.sta\.dnb\.de\/w\/api\.php/);
     const cookieHeader = (spy.mock.calls[0][1]?.headers as Record<string, string>).Cookie;
     expect(cookieHeader).toBe('wiki_session=abc');
+  });
+});
+
+describe('GET /api/wikibase/[instance]/search-strings', () => {
+  const binding = (guid: string, value: string) => ({
+    eId: { value: 'Q11192' },
+    propertyId: { value: 'P7' },
+    statement: { value: `https://edit.sta.dnb.de/entity/statement/${guid.replace('$', '-')}` },
+    value: { value },
+  });
+
+  /** Fake SPARQL + wbgetentities; the wiki holds the Q11192 fixture. */
+  const mockSearch = (bindings: unknown[]) => {
+    const { response } = loadQ11192();
+    return jest.spyOn(global, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      const body = url.includes('/query/proxy/wdqs/')
+        ? { results: { bindings } }
+        : { entities: { Q11192: response.Q11192 } };
+      return new Response(JSON.stringify(body), { status: 200 });
+    });
+  };
+  const get = (query: Record<string, string>) =>
+    mockReq({ method: 'GET', query: { instance: 'prod', ...query } });
+
+  it.each([
+    [{ q: 'a' }, /at least 2/],
+    [{ q: 'GND', entities: 'Q1,foo' }, /Invalid entity/],
+  ])('answers 400 for %j', async (query, message) => {
+    const spy = mockSearch([]);
+    const res = mockRes();
+    await searchHandler(get(query), res);
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toMatchObject({ message: expect.stringMatching(message) });
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('rejects unknown instances and other methods', async () => {
+    const res = mockRes();
+    await searchHandler(mockReq({ query: { instance: 'test', q: 'GND' } }), res);
+    expect(res.statusCode).toBe(400);
+    const post = mockRes();
+    await searchHandler(mockReq({ method: 'POST', query: { instance: 'prod', q: 'GND' } }), post);
+    expect(post.statusCode).toBe(405);
+  });
+
+  it('escapes the search string and applies the entity filter in the SPARQL query', async () => {
+    const spy = mockSearch([]);
+    const res = mockRes();
+    await searchHandler(get({ q: 'say "hi"\\', entities: 'q11192' }), res);
+    expect(res.statusCode).toBe(200);
+    const sparqlUrl = new URL(String(spy.mock.calls[0][0]));
+    expect(sparqlUrl.origin).toBe('https://edit.sta.dnb.de');
+    const query = sparqlUrl.searchParams.get('query')!;
+    expect(query).toContain('CONTAINS(STR(?value), "say \\"hi\\"\\\\")');
+    expect(query).toContain('VALUES ?entity { item:Q11192 }');
+    expect(query).toContain('PREFIX item: <https://edit.sta.dnb.de/entity/>');
+  });
+
+  it('maps statement IRIs to claim GUIDs and drops hits the wiki no longer has', async () => {
+    mockSearch([
+      binding('Q11192$4a7092c9-49ef-b2b6-1f50-b60ca0594fe5', 'Test GND-Umsetzung mit Beispiel'),
+      binding('Q11192$ccfecf11-4207-facb-acb2-d2d69a05de30', 'Test GND-Umsetzung an Überschrift'),
+      // Index is stale: the wiki value of this claim does not contain the search string.
+      binding('Q11192$7337681d-4390-34a8-df40-0310556160c5', 'GND-Umsetzung (old)'),
+    ]);
+    const res = mockRes();
+    await searchHandler(get({ q: 'GND-Umsetzung' }), res);
+
+    expect(res.statusCode).toBe(200);
+    const body = res.body as { rows: Record<string, unknown>[]; total: number; truncated: boolean };
+    expect(body.total).toBe(3);
+    expect(body.truncated).toBe(false);
+    expect(body.rows.map(({ statementId, value, lastrevid, propertyId }) => ({
+      statementId,
+      value,
+      lastrevid,
+      propertyId,
+    }))).toEqual([
+      {
+        statementId: 'Q11192$4a7092c9-49ef-b2b6-1f50-b60ca0594fe5',
+        value: 'Test GND-Umsetzung mit Beispiel',
+        lastrevid: 196637,
+        propertyId: 'P7',
+      },
+      {
+        statementId: 'Q11192$ccfecf11-4207-facb-acb2-d2d69a05de30',
+        value: 'Test GND-Umsetzung an Überschrift',
+        lastrevid: 196637,
+        propertyId: 'P7',
+      },
+    ]);
+    expect(body.rows[0].raw).toMatchObject({ id: 'Q11192$4a7092c9-49ef-b2b6-1f50-b60ca0594fe5' });
+  });
+
+  it('answers 502 when SPARQL fails', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue(new Response('down', { status: 503 }));
+    const res = mockRes();
+    await searchHandler(get({ q: 'GND' }), res);
+    expect(res.statusCode).toBe(502);
   });
 });
 

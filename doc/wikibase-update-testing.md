@@ -71,3 +71,39 @@ Run on 2026-12-07 on PROD as user `Bauert`, starting from r196637. Diffs: `https
 | F | – | none | PROD without a session: Update opens "Im Wiki anmelden PROD" (edit.sta.dnb.de) first. LIVE (`?live=live`, Q11192 on sta.dnb.de is r229424): after login the dialog shows the red LIVE warning and the "LIVE" input; "Jetzt nach LIVE schreiben" stays disabled. Cancelled, LIVE still at r229424 | – |
 
 Final state r360623 has the same labels, descriptions, claim content and claim order as r196637. GUIDs differ only for claims recreated by design: the last 4 `P693` claims and the 3 `P7` claims.
+
+# Search and replace from `/doc/wikibase-search-replace`
+
+The page replaces a text fragment in the **main values of datatype `string`** of all items and properties of one instance (same `?live=` switch, login and session cookie as the editor page). Qualifiers, references and other datatypes are not touched.
+
+## How it works
+
+1. `GET /doc/api/wikibase/{prod|live}/search-strings?q=<text>[&entities=Q1,P2]` runs `STRING_STATEMENT_SEARCH` (`bin/data/utils/sparql.ts`, case-sensitive `CONTAINS`, at most 5000 hits) against the instance's query service. Up to 50 entity ids can restrict the search.
+2. The route re-reads every hit with `wbgetentities` (50 ids per call), so the preview is based on the current claim and `lastrevid` rather than the possibly lagging query index. Values that no longer contain the text are dropped. At most 2000 rows are returned; `truncated` is set when a limit was hit.
+3. The page computes `value.split(search).join(replacement).trim()`. An empty replacement cuts the text out; a result that would be empty is flagged and cannot be selected. Rows can be deselected.
+4. `lib/wikibase/build-replace-plan.ts` builds one plan per entity with one `wbsetclaim` per selected statement (GUID, rank, qualifiers, `qualifiers-order` and references kept) and `baseRevId = lastrevid`. The bulk Update button writes the entities sequentially through the existing update route, so the 409 check applies per entity. A 409 or other error is reported and the next entity is processed; a 401 stops the run. After closing the dialog the search runs again.
+
+## Automated tests
+
+| Suite | Covers |
+|-------|--------|
+| `lib/wikibase/build-replace-plan.test.ts` | replace / cut-out, empty-result detection, claim keeps GUID, rank, qualifiers and references, one plan per entity with `baseRevId` |
+| `__tests__/api/wikibase.test.ts` (search-strings) | 405 / 400 (too short, invalid entity ids, unknown instance); escaping and entity filter in the SPARQL query; statement IRI → GUID; hits the wiki no longer has are dropped; 502 when SPARQL fails |
+| `__tests__/components/wikibase-bulk-update-button.test.tsx` | count badge, summary with entities / search / replacement, LIVE typed confirmation, sequential writes that continue after a 409 |
+
+## Results
+
+Run on 2026-12-11 on PROD as user `Bauert` with the entity filter Q11192, starting from r360762. Its `P7` statements `…$84BA2532…` ("Test GND-Umsetzung an Überschrift") and `…$BE5E34EE…` ("Test GND-Umsetzung mit Beispiel") are the targets. Every step was checked with `wbgetentities` against a snapshot of r360762.
+
+| Scenario | Base → result | Verified |
+|----------|---------------|----------|
+| Replace "GND-Umsetzung" → "GND-Konvertierung" (2 rows) | r360762 → r365248, r365249 (2× `wbsetclaim`) | only the two `P7` values changed; GUIDs, claim order and qualifiers unchanged; search re-run shows 0 rows |
+| Conflict: page on r365249, 84BA restored elsewhere (r365250), then update with the stale preview | none | dialog: "Konflikt: Q11192 changed since it was loaded (loaded r365249, now r365250)"; `lastrevid` stays r365250; the re-run shows only BE5E |
+| Restore BE5E | r365250 → r365251 | content equal to r360762 |
+| Cut-out " mit Beispiel" with empty replacement (1 row, dialog shows "ausschneiden (leer)") | r365251 → r365252 | only BE5E changed, to "Test GND-Umsetzung" |
+| Restore via "Test GND-Umsetzung" → "Test GND-Umsetzung mit Beispiel", 84BA row deselected | r365252 → r365253 | only the selected statement was written |
+| Empty result: "SUM-GND-UMSETZUNG" cut out of a value that consists only of it | none | row flagged, checkbox disabled, no Update button |
+
+Final state r365253 has the same claim content, GUIDs and claim order as r360762.
+
+Search performance on PROD (no entity filter, including the `wbgetentities` re-read): "GND-Umsetzung" 16 rows in 8 entities, 1.5 s; "Beispiel" 1460 rows in 755 entities, 2.9 s; "e " 5000 SPARQL hits, capped at 2000 rows and marked truncated, 2.0 s.

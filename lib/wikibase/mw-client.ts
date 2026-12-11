@@ -223,6 +223,18 @@ export const createMwClient = (
       return entity;
     },
 
+    /** Reads up to 50 entities at once; missing ones are left out. */
+    async getEntities(entityIds: string[]): Promise<Record<string, WikibaseEntity>> {
+      const data = await call<{
+        entities: Record<string, WikibaseEntity & { missing?: string }>;
+      }>({ action: 'wbgetentities', ids: entityIds.join('|'), props: 'info|claims' });
+      return Object.fromEntries(
+        Object.entries(data.entities ?? {}).filter(
+          ([, entity]) => entity.missing === undefined
+        )
+      );
+    },
+
     async setClaim(claim: ClaimJson, baseRevId: number, summary: string) {
       const data = await write<{ pageinfo: { lastrevid: number } }>({
         action: 'wbsetclaim',
