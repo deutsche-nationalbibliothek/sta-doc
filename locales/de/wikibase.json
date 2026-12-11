@@ -1,0 +1,123 @@
+{
+    "page": {
+      "title": "Wikibase-Editor",
+      "tableHeading": "Tabellarische Response-Werte",
+      "jsonHeading": "Vollständige Response als JSON",
+      "noData": "Noch keine Daten geladen.",
+      "notFound": "Entity {{id}} wurde nicht gefunden. Versuche es erneut mit einer anderen ID.",
+      "noResponse": "Da die Entity nicht geladen werden konnte, kann keine Response angezeigt werden."
+    },
+    "search": {
+      "placeholder": "Entity-ID oder Label suchen ...",
+      "selectPlaceholder": "ID oder Label suchen ...",
+      "placeholderProperty": "Property suchen, z. B. P580",
+      "load": "Entity laden",
+      "loading": "Lädt ..."
+    },
+    "actions": {
+      "applyAll": "Alle Änderungen übernehmen",
+      "openInWikibase": "In Wikibase öffnen"
+    },
+    "update": {
+      "button": "Update → {{instance}}",
+      "confirmTitle": "Änderungen schreiben nach",
+      "confirmOk": "Jetzt nach {{instance}} schreiben",
+      "reminder": "Achtung: Die Änderungen werden direkt in die Wikibase-Instanz {{instance}} ({{host}}) geschrieben.",
+      "entity": "Entity",
+      "baseRevision": "Basis-Revision",
+      "user": "Angemeldet als",
+      "changedClaims_one": "{{count}} Claim inhaltlich geändert (wbsetclaim, ID bleibt erhalten)",
+      "changedClaims_other": "{{count}} Claims inhaltlich geändert (wbsetclaim, IDs bleiben erhalten)",
+      "rewrite": "{{propertyId}}: Reihenfolge geändert – ab Position {{position}} werden {{count}} Claims gelöscht und in neuer Reihenfolge neu angelegt (neue IDs)",
+      "created_one": "{{count}} Claim wird neu angelegt",
+      "created_other": "{{count}} Claims werden neu angelegt",
+      "removed_one": "{{count}} Claim wird gelöscht",
+      "removed_other": "{{count}} Claims werden gelöscht",
+      "planErrors": "Einige Änderungen können nicht geschrieben werden. Bitte zuerst korrigieren:",
+      "typeToConfirm": "Zur Bestätigung „{{word}}“ eingeben:",
+      "conflict": "Konflikt: {{message}}",
+      "success": "{{instance}} aktualisiert (Revision {{revId}})",
+      "showDiff": "Unterschied r{{from}} → r{{to}} im Wiki ansehen",
+      "confirmDiscardOnSwitch": "Beim Wechsel der Instanz gehen die nicht geschriebenen Änderungen verloren. Fortfahren?"
+    },
+    "login": {
+      "title": "Im Wiki anmelden",
+      "description": "Zum Schreiben ist eine Anmeldung mit deinem Wiki-Konto auf {{host}} nötig. Die Sitzung wird nur serverseitig gespeichert.",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "logout": "Abmelden",
+      "loggedInAs": "Angemeldet als {{username}}",
+      "notLoggedIn": "Nicht angemeldet"
+    },
+    "confirm": {
+      "deleteStatement": "Soll das Statement wirklich gelöscht werden?",
+      "deleteQualifier": "Soll der Qualifier wirklich gelöscht werden?"
+    },
+    "errors": {
+      "loadFailed": "Die Entity konnte nicht geladen werden."
+    },
+    "table": {
+        "property": "Eigenschaft",
+        "value": "Wert",
+        "qualifiers": "Qualifikatoren",
+        "edit": "Bearbeiten",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "restore": "Ursprünglichen Wert wiederherstellen",
+        "delete": "Löschen",
+        "restoreDeleted": "Gelöschten Eintrag wiederherstellen",
+        "addStatement": "Statement hinzufügen",
+        "addQualifier": "Qualifier hinzufügen"
+    },
+    "searchReplace": {
+      "title": "Wikibase – Suchen und Ersetzen",
+      "intro": "Sucht per SPARQL einen Textbaustein in allen Hauptwerten vom Datentyp String (Items und Properties). Jede Änderung lässt sich vorab vergleichen, bevor die ausgewählten Statements gesammelt nach Wikibase geschrieben werden (wbsetclaim, Statement-IDs bleiben erhalten).",
+      "search": "Suchen",
+      "searchPlaceholder": "Textbaustein (Groß-/Kleinschreibung beachten)",
+      "replacement": "Ersetzen durch",
+      "replacementPlaceholder": "leer = Suchtext entfernen",
+      "entityFilter": "Auf Entities beschränken (optional)",
+      "entityFilterPlaceholder": "z. B. Q11192 – leer = alle Entities",
+      "run": "Suchen",
+      "searching": "Sucht ...",
+      "tableHeading": "Vorschau vorher / nachher",
+      "noSearch": "Noch keine Suche ausgeführt.",
+      "noResults": "Kein String-Wert enthält „{{search}}“.",
+      "minLength": "Der Suchtext muss mindestens {{count}} Zeichen lang sein.",
+      "failed": "Die Suche ist fehlgeschlagen: {{message}}",
+      "summary": "{{statements}} Statements in {{entities}} Entities",
+      "selected": "{{statements}} ausgewählt in {{entities}} Entities",
+      "errorsCount_one": "{{count}} Wert wäre leer",
+      "errorsCount_other": "{{count}} Werte wären leer",
+      "unchangedCount_one": "{{count}} unverändert",
+      "unchangedCount_other": "{{count}} unverändert",
+      "deselectedCount_one": "{{count}} abgewählt",
+      "deselectedCount_other": "{{count}} abgewählt",
+      "staleCount_one": "{{count}} SPARQL-Treffer ist im Wiki bereits geändert und wurde ausgelassen.",
+      "staleCount_other": "{{count}} SPARQL-Treffer sind im Wiki bereits geändert und wurden ausgelassen.",
+      "truncated": "Zu viele Treffer: Nur die ersten {{count}} Statements werden angezeigt. Bitte Suche oder Entity-Filter eingrenzen.",
+      "cutOut": "ausschneiden (leer)",
+      "unchanged": "unverändert",
+      "rowError": {
+        "empty": "Wert wäre leer – Wikibase akzeptiert das nicht"
+      },
+      "columns": {
+        "entity": "Entity",
+        "property": "Eigenschaft",
+        "statement": "Statement",
+        "before": "Vorher",
+        "after": "Nachher"
+      },
+      "bulk": {
+        "statements": "Änderungen",
+        "claims_one": "{{count}} Statement",
+        "claims_other": "{{count}} Statements",
+        "finished": "{{instance}}: {{succeeded}} von {{total}} Entities aktualisiert",
+        "failedCount_one": "{{count}} Entity konnte nicht geschrieben werden.",
+        "failedCount_other": "{{count}} Entities konnten nicht geschrieben werden.",
+        "skipped": "nicht geschrieben",
+        "close": "Schließen"
+      }
+    }
+}

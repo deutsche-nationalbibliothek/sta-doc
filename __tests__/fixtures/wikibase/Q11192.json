@@ -1,0 +1,346 @@
+{
+  "Q11192": {
+    "pageid": 12067,
+    "ns": 120,
+    "title": "Item:Q11192",
+    "lastrevid": 196637,
+    "modified": "2025-06-25T10:59:05Z",
+    "type": "item",
+    "id": "Q11192",
+    "labels": {
+      "de": {
+        "language": "de",
+        "value": "Unit Test Item"
+      }
+    },
+    "descriptions": {
+      "de": {
+        "language": "de",
+        "value": "Item zum Testen im Rahmen von Software Tests"
+      }
+    },
+    "aliases": {},
+    "claims": {
+      "P110": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P110",
+            "hash": "d53a9c037356f60137b8e4104c25e08f1334ab01",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3113,
+                "id": "Q3113"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$68bebda4-4941-aea3-629b-91196eab492a",
+          "rank": "normal"
+        }
+      ],
+      "P2": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P2",
+            "hash": "a32497b849d1964f21897e84ee8e80317d84992f",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 1,
+                "id": "Q1"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$a7446d9e-4074-acf6-4d22-2281c6b11592",
+          "rank": "normal"
+        }
+      ],
+      "P643": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P643",
+            "hash": "6f0f889cd45b0d41d48ba955ad6081ad66afeff0",
+            "datavalue": {
+              "value": "SUM-GND-UMSETZUNG",
+              "type": "string"
+            },
+            "datatype": "string"
+          },
+          "type": "statement",
+          "id": "Q11192$30f580dd-4e4c-5365-a78d-2944de30c331",
+          "rank": "normal"
+        }
+      ],
+      "P693": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P693",
+            "hash": "196bcf3ba9871ae9edeaa4f82d4dc7e1a9ba6a3e",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 11866,
+                "id": "Q11866"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$63AF7CF6-B93B-4D33-A542-D20D2928F700",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P693",
+            "hash": "984c404139f41a7b03083118ab158dc625249069",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 11867,
+                "id": "Q11867"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$9EDE5458-763E-4826-8CA9-E3B5F4CE26AC",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P693",
+            "hash": "4c6645b047b6ce7c962c88131a6b082e869e1aa4",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 11868,
+                "id": "Q11868"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$2788619F-0B46-4ADF-904D-E3B9D378D96E",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P693",
+            "hash": "656a4aaa298777277da52c372824418a413ad645",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 11869,
+                "id": "Q11869"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$86909116-5D95-45D2-9563-8627A1B6663D",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P693",
+            "hash": "de65d7aaea26e2b5989acc489f73bf0eaccb6748",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 11349,
+                "id": "Q11349"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$103675CC-3D32-452A-B196-49CF76AA42A0",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P693",
+            "hash": "2d1254ef8b7b823ad44262767b4e2b8a4406ae59",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 12060,
+                "id": "Q12060"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q11192$A1F902ED-6F3E-48FE-92A8-69B6D716F979",
+          "rank": "normal"
+        }
+      ],
+      "P7": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P7",
+            "hash": "c265ef51ac517c946e87a1c800cecc2ae8fa2686",
+            "datavalue": {
+              "value": "Test GND-Umsetzung mit Beispiel",
+              "type": "string"
+            },
+            "datatype": "string"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P693": [
+              {
+                "snaktype": "value",
+                "property": "P693",
+                "hash": "4e7db189d0f641c88fb3078e06a5d22ec726ae63",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 12048,
+                    "id": "Q12048"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ],
+            "P11": [
+              {
+                "snaktype": "value",
+                "property": "P11",
+                "hash": "54bbfdffde900540d3594373048d9b9785f7e01b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 12212,
+                    "id": "Q12212"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P693",
+            "P11"
+          ],
+          "id": "Q11192$4a7092c9-49ef-b2b6-1f50-b60ca0594fe5",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P7",
+            "hash": "1e8d43b80e84e96218b447a889f273589ca18768",
+            "datavalue": {
+              "value": "Test GND-Umsetzung an Überschrift",
+              "type": "string"
+            },
+            "datatype": "string"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P389": [
+              {
+                "snaktype": "value",
+                "property": "P389",
+                "hash": "2625975becf180992cded0945ca77145080ae065",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1343,
+                    "id": "Q1343"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ],
+            "P693": [
+              {
+                "snaktype": "value",
+                "property": "P693",
+                "hash": "0dda4da36d150009308ebbfa1913b86b29618b4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 11879,
+                    "id": "Q11879"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P389",
+            "P693"
+          ],
+          "id": "Q11192$ccfecf11-4207-facb-acb2-d2d69a05de30",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P7",
+            "hash": "9c2f3f041a4ae1ae3f7bac32d60a1e8e73a90074",
+            "datavalue": {
+              "value": "Test Reihenfolge berichtigen (Reihenfolge der Unterfelder ist in lab noch falsch, in edit schon richtig.) Laden aus edit und Aktualisieren in lab sollte das korrigieren.",
+              "type": "string"
+            },
+            "datatype": "string"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P693": [
+              {
+                "snaktype": "value",
+                "property": "P693",
+                "hash": "9acac8ba155c74cb993e8ef9903b6d2172ab0a61",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 12208,
+                    "id": "Q12208"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P693"
+          ],
+          "id": "Q11192$7337681d-4390-34a8-df40-0310556160c5",
+          "rank": "normal"
+        }
+      ]
+    },
+    "sitelinks": {}
+  }
+}

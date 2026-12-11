@@ -16,6 +16,7 @@ import useIsSmallScreen from '@/hooks/use-is-small-screen';
 import useTranslation from 'next-translate/useTranslation';
 import { AuthStatus } from './auth-status';
 import LocaleSwitcher from './locale-switcher';
+import { TopBarCenterSlotTarget } from './top-bar-center-slot';
 const topBarEditorClusterGap = (compact: boolean) => (compact ? 18 : 28);
 
 export const TopBar: React.FC = () => {
@@ -86,6 +87,7 @@ export const TopBar: React.FC = () => {
             : 'var(--topbar-height) !important',
           background: 'var(--top-bar-color)',
           borderBottom: '1px solid rgba(5, 5, 5, 0.06)',
+          position: 'relative',
         }}
       >
         <Menu
@@ -175,6 +177,7 @@ export const TopBar: React.FC = () => {
             },
           ]}
         />
+        <TopBarCenterSlotTarget />
         <div
           css={{
             display: 'flex',

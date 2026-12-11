@@ -9,6 +9,7 @@ const createJestConfig = nextJest({
 const customJestConfig = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testEnvironment: 'jest-environment-jsdom',
+  testPathIgnorePatterns: ['/node_modules/', '/__tests__/fixtures/'],
   // Align with tsconfig.paths.json (next/jest also reads paths; kept explicit for clarity)
   moduleNameMapper: {
     '^@/public/(.*)$': '<rootDir>/public/$1',

@@ -163,7 +163,7 @@ export const Footer: React.FC = () => {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  Version: 2026/1
+                  Version: 2026/2
                 </span>
                 {!isSmallScreen && <Divider type="vertical" />}
                 <span

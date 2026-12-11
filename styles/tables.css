@@ -1,0 +1,125 @@
+/* Wikibase test site table */
+
+.claims-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+  
+  .claims-table {
+    min-width: 1100px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    background: white;
+  }
+  
+  .claims-table th,
+  .claims-table td {
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  
+  .claims-table th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+    color: #333;
+    position: sticky;
+    top: 0;
+  }
+  
+  .claims-table tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+  }
+  
+  .claims-table tbody tr:hover {
+    background-color: #eef6ff;
+  }
+  
+  .claims-table td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .claims-table .value {
+    min-width: 300px;
+    max-width: 600px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  
+  .claims-table .hash,
+  .claims-table .statement-id {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #666;
+  }
+  
+  .claims-table .hash {
+    max-width: 220px;
+    overflow-wrap: anywhere;
+  }
+  
+  .claims-table .statement-id {
+    max-width: 280px;
+    overflow-wrap: anywhere;
+  }
+  
+  /* Row */
+  .row-changed > td {
+    background-color: rgb(226, 250, 189) !important;
+  }
+
+  .row-deleted > td {
+    background-color: rgb(252, 131, 131) !important;
+  }
+
+  /* Entitiy Search */
+  .entity-search .ant-input-search-button {
+    background-color: var(--top-bar-color);
+    /* font-size: 1rem; */
+  }
+
+  .entity-search .ant-input-search-button:hover {
+    background-color: var(--top-bar-color) !important;
+    border-color: var(--top-bar-color) !important;
+    opacity: 0.8;
+  }
+
+  .entity-search .ant-input:focus {
+    border-color: var(--top-bar-color) !important;
+    box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.2) !important;
+  }
+
+  
+  .entity-search .ant-input:hover {
+    border-color: var(--top-bar-color) !important;
+    box-shadow: 0 0 0 2px rgba(128, 128, 128, 0.2) !important;
+  }
+
+  .wikibase-statement-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    color: #1677ff;
+    background: rgba(22, 119, 255, 0.1);
+    flex-shrink: 0;
+    line-height: 1;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+
+  .wikibase-statement-link:hover {
+    color: #fff;
+    background: #1677ff;
+    transform: translateY(-1px);
+  }
+
+  .wikibase-statement-link .anticon {
+    font-size: 12px;
+  }

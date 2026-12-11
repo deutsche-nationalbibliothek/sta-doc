@@ -1,0 +1,123 @@
+{
+  "page": {
+    "title": "Éditeur Wikibase",
+    "tableHeading": "Valeurs de la réponse sous forme de tableau",
+    "jsonHeading": "Réponse complète au format JSON",
+    "noData": "Aucune donnée chargée.",
+    "notFound": "L'entité {{id}} est introuvable. Réessayez avec un autre identifiant.",
+    "noResponse": "L'entité n'a pas pu être chargée, aucune réponse ne peut donc être affichée."
+    },
+  "search": {
+    "placeholder": "Rechercher un identifiant ou un libellé d'entité ...",
+    "selectPlaceholder": "Rechercher un identifiant ou un libellé ...",
+    "placeholderProperty": "Trouver une propriété, par exemple P580",
+    "load": "Charger l'entité",
+    "loading": "Chargement ..."
+    },
+  "actions": {
+    "applyAll": "Appliquer toutes les modifications",
+    "openInWikibase": "Ouvrir dans Wikibase"
+    },
+  "update": {
+    "button": "Mise à jour → {{instance}}",
+    "confirmTitle": "Écrire les modifications dans",
+    "confirmOk": "Écrire maintenant dans {{instance}}",
+    "reminder": "Attention : les modifications sont écrites directement dans l'instance Wikibase {{instance}} ({{host}}).",
+    "entity": "Entité",
+    "baseRevision": "Révision de base",
+    "user": "Connecté en tant que",
+    "changedClaims_one": "{{count}} déclaration modifiée (wbsetclaim, l'identifiant est conservé)",
+    "changedClaims_other": "{{count}} déclarations modifiées (wbsetclaim, les identifiants sont conservés)",
+    "rewrite": "{{propertyId}} : ordre modifié – à partir de la position {{position}}, {{count}} déclarations sont supprimées puis recréées dans le nouvel ordre (nouveaux identifiants)",
+    "created_one": "{{count}} déclaration sera créée",
+    "created_other": "{{count}} déclarations seront créées",
+    "removed_one": "{{count}} déclaration sera supprimée",
+    "removed_other": "{{count}} déclarations seront supprimées",
+    "planErrors": "Certaines modifications ne peuvent pas être écrites. Veuillez d'abord les corriger :",
+    "typeToConfirm": "Saisissez « {{word}} » pour confirmer :",
+    "conflict": "Conflit : {{message}}",
+    "success": "{{instance}} mis à jour (révision {{revId}})",
+    "showDiff": "Voir la différence r{{from}} → r{{to}} dans le wiki",
+    "confirmDiscardOnSwitch": "En changeant d'instance, les modifications non écrites seront perdues. Continuer ?"
+  },
+  "login": {
+    "title": "Se connecter au wiki",
+    "description": "Pour écrire, une connexion avec votre compte wiki sur {{host}} est nécessaire. La session est conservée uniquement côté serveur.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "logout": "Se déconnecter",
+    "loggedInAs": "Connecté en tant que {{username}}",
+    "notLoggedIn": "Non connecté"
+  },
+  "confirm": {
+    "deleteStatement": "Voulez-vous vraiment supprimer cette déclaration ?",
+    "deleteQualifier": "Voulez-vous vraiment supprimer ce qualificatif ?"
+    },
+  "errors": {
+    "loadFailed": "L'entité n'a pas pu être chargée."
+    },
+  "table": {
+    "property": "Propriété",
+    "value": "Valeur",
+    "qualifiers": "Qualificatifs",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "restore": "Restaurer la valeur d’origine",
+    "delete": "Supprimer",
+    "restoreDeleted": "Restaurer l'entrée supprimée",
+    "addStatement": "Ajouter une déclaration",
+    "addQualifier": "Ajoutez un qualificatif"
+    },
+  "searchReplace": {
+    "title": "Wikibase – Rechercher et remplacer",
+    "intro": "Recherche un fragment de texte dans toutes les valeurs principales de type chaîne (éléments et propriétés) via SPARQL. Compare chaque modification avant d’écrire en une seule fois les déclarations sélectionnées dans Wikibase (wbsetclaim, les identifiants des déclarations sont conservés).",
+    "search": "Rechercher",
+    "searchPlaceholder": "Fragment de texte (sensible à la casse)",
+    "replacement": "Remplacer par",
+    "replacementPlaceholder": "vide = supprimer le texte recherché",
+    "entityFilter": "Limiter aux entités (facultatif)",
+    "entityFilterPlaceholder": "p. ex. Q11192 – vide = toutes les entités",
+    "run": "Rechercher",
+    "searching": "Recherche en cours ...",
+    "tableHeading": "Aperçu avant / après",
+    "noSearch": "Aucune recherche effectuée.",
+    "noResults": "Aucune valeur de chaîne ne contient « {{search}} ».",
+    "minLength": "Le texte recherché doit comporter au moins {{count}} caractères.",
+    "failed": "La recherche a échoué : {{message}}",
+    "summary": "{{statements}} déclarations dans {{entities}} entités",
+    "selected": "{{statements}} sélectionnées dans {{entities}} entités",
+    "errorsCount_one": "{{count}} valeur deviendrait vide",
+    "errorsCount_other": "{{count}} valeurs deviendraient vides",
+    "unchangedCount_one": "{{count}} inchangée",
+    "unchangedCount_other": "{{count}} inchangées",
+    "deselectedCount_one": "{{count}} désélectionnée",
+    "deselectedCount_other": "{{count}} désélectionnées",
+    "staleCount_one": "{{count}} résultat SPARQL a déjà été modifié dans le wiki et a été ignoré.",
+    "staleCount_other": "{{count}} résultats SPARQL ont déjà été modifiés dans le wiki et ont été ignorés.",
+    "truncated": "Trop de résultats : seules les {{count}} premières déclarations sont affichées. Affine la recherche ou le filtre d’entités.",
+    "cutOut": "supprimer (vide)",
+    "unchanged": "inchangé",
+    "rowError": {
+      "empty": "La valeur serait vide – Wikibase ne l’accepte pas"
+    },
+    "columns": {
+      "entity": "Entité",
+      "property": "Propriété",
+      "statement": "Déclaration",
+      "before": "Avant",
+      "after": "Après"
+    },
+    "bulk": {
+      "statements": "Modifications",
+      "claims_one": "{{count}} déclaration",
+      "claims_other": "{{count}} déclarations",
+      "finished": "{{instance}} : {{succeeded}} sur {{total}} entités mises à jour",
+      "failedCount_one": "{{count}} entité n’a pas pu être écrite.",
+      "failedCount_other": "{{count}} entités n’ont pas pu être écrites.",
+      "skipped": "non écrit",
+      "close": "Fermer"
+    }
+  }
+}
