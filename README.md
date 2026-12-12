@@ -5,7 +5,7 @@ The MediaWiki instance (database) is holding documentation data of two different
 
 - [GND](https://gnd.network/)
   - is the largest collection of cultural and research authority data in the German-speaking countries
-- [RDA](http://www.rda-rsc.org/)
+- [RDA](https://www.rdatoolkit.org/rsc)
   - a standard for descriptive cataloging, providing instructions and guidelines on formulating bibliographic data
 
 In the context of this application `GND` and `RDA` are namespaces, which are having a specific highlight color for distinction.
