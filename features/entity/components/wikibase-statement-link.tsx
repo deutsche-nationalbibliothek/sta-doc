@@ -2,7 +2,10 @@ import { EditOutlined } from '@ant-design/icons';
 import { Tooltip } from 'antd';
 import useTranslation from 'next-translate/useTranslation';
 import React from 'react';
-import { wikibaseStatementUrl } from '@/utils/wikibase-statement-url';
+import {
+  isStaLiveUrl,
+  wikibaseStatementUrl,
+} from '@/utils/wikibase-statement-url';
 
 interface WikibaseStatementLinkProps {
   statementId: string;
@@ -13,6 +16,10 @@ export const WikibaseStatementLink: React.FC<WikibaseStatementLinkProps> = ({
 }) => {
   const { t } = useTranslation('common');
   const tooltipTitle = t('open-in-wikibase');
+
+  if (isStaLiveUrl()) {
+    return null;
+  }
 
   return (
     <Tooltip
